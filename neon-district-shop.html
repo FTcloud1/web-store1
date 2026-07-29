@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEON DISTRICT — FiveM RP Marketplace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-void:#0b0b12;
+    --bg-surface:#15141f;
+    --bg-surface-2:#1c1b29;
+    --bg-surface-3:#221f30;
+    --line:#2c2a3d;
+    --neon-pink:#ff2e9a;
+    --neon-cyan:#21f3ff;
+    --neon-amber:#ffc93c;
+    --neon-violet:#b14eff;
+    --text-primary:#f1eefb;
+    --text-muted:#a9a6c4;
+    --text-dim:#716e8c;
+    --rarity-common:#8a8aa3;
+    --rarity-rare:#21f3ff;
+    --rarity-epic:#b14eff;
+    --rarity-legendary:#ffc93c;
+    --font-display:'Bebas Neue', sans-serif;
+    --font-body:'Inter', sans-serif;
+    --font-mono:'JetBrains Mono', monospace;
+    --radius:14px;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg-void);
+    color:var(--text-primary);
+    font-family:var(--font-body);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img,svg{display:block; max-width:100%;}
+  a{color:inherit; text-decoration:none;}
+  ul{list-style:none;}
+  button{font-family:inherit; cursor:pointer;}
+  .icon{width:20px; height:20px;}
+
+  :focus-visible{
+    outline:2px solid var(--neon-cyan);
+    outline-offset:3px;
+    border-radius:4px;
+  }
+
+  .wrap{
+    max-width:1200px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+
+  /* ---------- scanline texture ---------- */
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:2;
+    pointer-events:none;
+    background:repeating-linear-gradient(0deg, rgba(0,0,0,0.16) 0px, rgba(0,0,0,0.16) 1px, transparent 1px, transparent 3px);
+    opacity:.35;
+    mix-blend-mode:overlay;
+  }
+
+  /* ---------- header ---------- */
+  .site-header{
+    position:sticky; top:0; z-index:40;
+    background:rgba(11,11,18,0.78);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .site-header .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:72px;
+  }
+  .logo{
+    font-family:var(--font-display);
+    font-size:26px;
+    letter-spacing:2px;
+    color:var(--text-primary);
+    text-shadow:0 0 8px rgba(255,46,154,.9), 0 0 22px rgba(33,243,255,.35);
+  }
+  .logo span{color:var(--neon-cyan); text-shadow:0 0 8px rgba(33,243,255,.9);}
+  .nav-links{
+    display:flex; gap:28px;
+    font-size:14px; font-weight:600;
+    letter-spacing:.4px;
+    text-transform:uppercase;
+  }
+  .nav-links a{
+    color:var(--text-muted);
+    transition:color .2s;
+    position:relative;
+  }
+  .nav-links a:hover{color:var(--neon-cyan);}
+  .header-actions{display:flex; align-items:center; gap:18px;}
+  .cart-btn{
+    position:relative;
+    display:flex; align-items:center; justify-content:center;
+    width:44px; height:44px;
+    background:var(--bg-surface-2);
+    border:1px solid var(--line);
+    border-radius:10px;
+    color:var(--text-primary);
+    transition:border-color .2s, box-shadow .2s;
+  }
+  .cart-btn:hover{border-color:var(--neon-pink); box-shadow:0 0 14px rgba(255,46,154,.35);}
+  .cart-badge{
+    position:absolute; top:-7px; right:-7px;
+    min-width:20px; height:20px; padding:0 5px;
+    background:var(--neon-pink);
+    color:#160311;
+    border-radius:999px;
+    font-family:var(--font-mono);
+    font-size:11px; font-weight:700;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 0 10px rgba(255,46,154,.8);
+    transition:transform .25s;
+  }
+  .cart-badge.bump{transform:scale(1.35);}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    overflow:hidden;
+    padding:110px 0 90px;
+    border-bottom:1px solid var(--line);
+  }
+  .grid-floor{
+    position:absolute; left:0; right:0; bottom:0; height:280px;
+    background:
+      repeating-linear-gradient(90deg, rgba(255,46,154,.18) 0, rgba(255,46,154,.18) 1px, transparent 1px, transparent 56px),
+      repeating-linear-gradient(0deg, rgba(33,243,255,.18) 0, rgba(33,243,255,.18) 1px, transparent 1px, transparent 40px);
+    background-size:56px 100%, 100% 40px;
+    transform:perspective(280px) rotateX(62deg);
+    transform-origin:bottom;
+    -webkit-mask-image:linear-gradient(to top, black 20%, transparent 95%);
+    mask-image:linear-gradient(to top, black 20%, transparent 95%);
+    animation:gridScroll 5s linear infinite;
+  }
+  @keyframes gridScroll{
+    from{background-position:0 0, 0 0;}
+    to{background-position:0 0, 0 40px;}
+  }
+  .hero-glow{
+    position:absolute; top:-160px; left:50%; transform:translateX(-50%);
+    width:640px; height:420px;
+    background:radial-gradient(closest-side, rgba(255,46,154,.35), transparent 70%);
+    filter:blur(10px);
+    pointer-events:none;
+  }
+  .hero-inner{position:relative; z-index:3; text-align:center;}
+  .terminal-line{
+    font-family:var(--font-mono);
+    font-size:13px;
+    color:var(--neon-cyan);
+    letter-spacing:.5px;
+    margin-bottom:22px;
+    min-height:18px;
+  }
+  .terminal-line::after{
+    content:"▌";
+    margin-left:2px;
+    animation:blink 1s step-end infinite;
+  }
+  @keyframes blink{50%{opacity:0;}}
+  .hero h1{
+    font-family:var(--font-display);
+    font-size:clamp(48px, 9vw, 104px);
+    line-height:.95;
+    letter-spacing:1px;
+    text-transform:uppercase;
+  }
+  .hero h1 .accent{
+    color:var(--neon-pink);
+    text-shadow:0 0 18px rgba(255,46,154,.75), 0 0 46px rgba(255,46,154,.4);
+  }
+  .hero p{
+    max-width:560px;
+    margin:22px auto 0;
+    color:var(--text-muted);
+    font-size:16px;
+  }
+  .hero-ctas{
+    display:flex; gap:16px; justify-content:center;
+    margin-top:36px; flex-wrap:wrap;
+  }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:14px 26px;
+    border-radius:10px;
+    font-weight:700; font-size:14px;
+    letter-spacing:.4px; text-transform:uppercase;
+    border:1px solid transparent;
+    transition:transform .15s, box-shadow .2s, background .2s;
+  }
+  .btn:active{transform:scale(.97);}
+  .btn-primary{
+    background:var(--neon-pink);
+    color:#170313;
+    box-shadow:0 0 22px rgba(255,46,154,.5);
+  }
+  .btn-primary:hover{box-shadow:0 0 32px rgba(255,46,154,.8);}
+  .btn-outline{
+    background:transparent;
+    color:var(--neon-cyan);
+    border-color:var(--neon-cyan);
+  }
+  .btn-outline:hover{background:rgba(33,243,255,.1); box-shadow:0 0 20px rgba(33,243,255,.35);}
+
+  /* ---------- perks ---------- */
+  .perks{
+    border-bottom:1px solid var(--line);
+    background:var(--bg-surface);
+  }
+  .perks .wrap{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+    padding:28px 24px;
+  }
+  .perk{
+    display:flex; align-items:center; gap:12px;
+    font-size:13px; color:var(--text-muted);
+  }
+  .perk .icon{color:var(--neon-amber); flex-shrink:0;}
+  .perk b{color:var(--text-primary); display:block; font-size:14px;}
+
+  /* ---------- catalog ---------- */
+  .catalog{padding:70px 0 100px;}
+  .section-head{margin-bottom:32px;}
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:12px;
+    color:var(--neon-violet);
+    letter-spacing:2px;
+    text-transform:uppercase;
+  }
+  .section-head h2{
+    font-family:var(--font-display);
+    font-size:40px;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    margin-top:6px;
+  }
+
+  .filter-bar{
+    display:flex; gap:10px; flex-wrap:wrap;
+    margin-bottom:36px;
+    position:sticky; top:73px; z-index:20;
+    background:linear-gradient(var(--bg-void) 70%, transparent);
+    padding:12px 0;
+  }
+  .pill{
+    padding:9px 18px;
+    border-radius:999px;
+    border:1px solid var(--line);
+    background:var(--bg-surface-2);
+    color:var(--text-muted);
+    font-size:13px; font-weight:600;
+  }
+  .pill:hover{border-color:var(--neon-cyan);}
+  .pill.active{
+    background:rgba(255,46,154,.12);
+    border-color:var(--neon-pink);
+    color:var(--text-primary);
+    box-shadow:0 0 14px rgba(255,46,154,.3);
+  }
+
+  .product-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(260px, 1fr));
+    gap:22px;
+  }
+  .card{
+    position:relative;
+    background:var(--bg-surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:22px;
+    overflow:hidden;
+    transition:transform .2s, box-shadow .2s, border-color .2s;
+  }
+  .card:hover{transform:translateY(-4px);}
+  .card::before{
+    content:"";
+    position:absolute; inset:0 0 auto 0; height:3px;
+  }
+  .card.rarity-common::before{background:var(--rarity-common);}
+  .card.rarity-rare::before{background:var(--rarity-rare); box-shadow:0 0 12px var(--rarity-rare);}
+  .card.rarity-epic::before{background:var(--rarity-epic); box-shadow:0 0 12px var(--rarity-epic);}
+  .card.rarity-legendary::before{background:linear-gradient(90deg,var(--rarity-legendary),var(--neon-pink)); box-shadow:0 0 16px var(--rarity-legendary);}
+  .card.rarity-rare:hover{border-color:var(--rarity-rare); box-shadow:0 8px 30px rgba(33,243,255,.15);}
+  .card.rarity-epic:hover{border-color:var(--rarity-epic); box-shadow:0 8px 30px rgba(177,78,255,.18);}
+  .card.rarity-legendary:hover{border-color:var(--rarity-legendary); box-shadow:0 8px 30px rgba(255,201,60,.2);}
+  .card.rarity-common:hover{border-color:var(--rarity-common);}
+
+  .card-top{display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:18px;}
+  .card-icon{
+    width:46px; height:46px;
+    border-radius:10px;
+    background:var(--bg-surface-3);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .rarity-tag{
+    font-family:var(--font-mono);
+    font-size:10px; font-weight:700;
+    letter-spacing:1px; text-transform:uppercase;
+    padding:4px 9px;
+    border-radius:999px;
+  }
+  .rarity-tag.rarity-common{background:rgba(138,138,163,.15); color:var(--rarity-common);}
+  .rarity-tag.rarity-rare{background:rgba(33,243,255,.12); color:var(--rarity-rare);}
+  .rarity-tag.rarity-epic{background:rgba(177,78,255,.14); color:var(--rarity-epic);}
+  .rarity-tag.rarity-legendary{background:rgba(255,201,60,.14); color:var(--rarity-legendary);}
+
+  .card-cat{
+    font-size:11px; color:var(--text-dim);
+    text-transform:uppercase; letter-spacing:1px;
+    margin-bottom:4px;
+  }
+  .card h3{
+    font-family:var(--font-display);
+    font-size:24px;
+    letter-spacing:.4px;
+    margin-bottom:8px;
+  }
+  .card p{color:var(--text-muted); font-size:13.5px; min-height:38px;}
+  .card-foot{
+    display:flex; align-items:center; justify-content:space-between;
+    margin-top:18px; padding-top:16px;
+    border-top:1px dashed var(--line);
+  }
+  .price{font-family:var(--font-mono); font-weight:700; font-size:16px; color:var(--neon-amber);}
+  .add-btn{
+    display:flex; align-items:center; gap:6px;
+    background:var(--bg-surface-3);
+    border:1px solid var(--line);
+    color:var(--text-primary);
+    padding:9px 14px;
+    border-radius:8px;
+    font-size:12.5px; font-weight:700;
+    transition:background .2s, border-color .2s;
+  }
+  .add-btn:hover{border-color:var(--neon-pink); background:rgba(255,46,154,.12);}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--bg-surface); border-top:1px solid var(--line); padding:50px 0 30px;}
+  .footer-top{
+    display:flex; justify-content:space-between; align-items:flex-start;
+    flex-wrap:wrap; gap:24px; margin-bottom:30px;
+  }
+  .footer-brand p{color:var(--text-muted); font-size:13px; max-width:320px; margin-top:8px;}
+  .socials{display:flex; gap:12px;}
+  .socials a{
+    width:40px; height:40px;
+    border:1px solid var(--line);
+    border-radius:8px;
+    display:flex; align-items:center; justify-content:center;
+    color:var(--text-muted);
+    font-family:var(--font-mono); font-size:12px;
+  }
+  .socials a:hover{border-color:var(--neon-cyan); color:var(--neon-cyan);}
+  .footer-bottom{
+    border-top:1px solid var(--line);
+    padding-top:20px;
+    font-size:12px; color:var(--text-dim);
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+  }
+
+  /* ---------- overlay ---------- */
+  .overlay{
+    position:fixed; inset:0; background:rgba(4,4,8,.7);
+    backdrop-filter:blur(2px);
+    opacity:0; pointer-events:none;
+    transition:opacity .25s;
+    z-index:50;
+  }
+  .overlay.show{opacity:1; pointer-events:auto;}
+
+  /* ---------- cart drawer ---------- */
+  .cart-drawer{
+    position:fixed; top:0; right:0; bottom:0;
+    width:min(420px, 100%);
+    background:var(--bg-surface);
+    border-left:1px solid var(--line);
+    transform:translateX(100%);
+    transition:transform .3s ease;
+    z-index:60;
+    display:flex; flex-direction:column;
+  }
+  .cart-drawer.open{transform:translateX(0);}
+  .drawer-head{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:22px 24px; border-bottom:1px solid var(--line);
+  }
+  .drawer-head h3{font-family:var(--font-display); font-size:22px; letter-spacing:1px;}
+  .icon-btn{
+    width:36px; height:36px; border-radius:8px;
+    background:var(--bg-surface-2); border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center;
+    color:var(--text-primary);
+  }
+  .icon-btn:hover{border-color:var(--neon-pink);}
+  .cart-list{flex:1; overflow-y:auto; padding:16px 24px;}
+  .cart-empty{
+    text-align:center; color:var(--text-dim); font-size:13px;
+    padding:60px 10px;
+  }
+  .cart-item{
+    display:flex; gap:12px;
+    padding:14px 0; border-bottom:1px solid var(--line);
+  }
+  .cart-item .card-icon{width:40px; height:40px; flex-shrink:0;}
+  .cart-item-info{flex:1; min-width:0;}
+  .cart-item-info h4{font-family:var(--font-display); font-size:17px; letter-spacing:.3px;}
+  .cart-item-info .price{font-size:13px;}
+  .qty-row{display:flex; align-items:center; gap:10px; margin-top:8px;}
+  .qty-btn{
+    width:26px; height:26px; border-radius:6px;
+    background:var(--bg-surface-3); border:1px solid var(--line);
+    color:var(--text-primary); font-size:14px; line-height:1;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .qty-btn:hover{border-color:var(--neon-cyan);}
+  .qty-val{font-family:var(--font-mono); font-size:13px; min-width:16px; text-align:center;}
+  .remove-link{
+    font-size:11.5px; color:var(--text-dim);
+    text-decoration:underline; margin-left:auto;
+  }
+  .remove-link:hover{color:var(--neon-pink);}
+  .drawer-foot{padding:20px 24px; border-top:1px solid var(--line);}
+  .subtotal-row{
+    display:flex; justify-content:space-between; align-items:center;
+    margin-bottom:16px; font-family:var(--font-mono);
+  }
+  .subtotal-row .label{color:var(--text-muted); font-size:13px;}
+  .subtotal-row .value{font-size:20px; font-weight:700; color:var(--neon-amber);}
+  .full-btn{width:100%; justify-content:center;}
+  .full-btn[disabled]{opacity:.4; pointer-events:none;}
+
+  /* ---------- checkout modal ---------- */
+  .checkout-modal{
+    position:fixed; top:0; left:0; right:0; bottom:0;
+    display:none; align-items:center; justify-content:center;
+    z-index:70; padding:20px;
+  }
+  .checkout-modal.open{display:flex;}
+  .checkout-card{
+    width:100%; max-width:480px;
+    max-height:88vh; overflow-y:auto;
+    background:var(--bg-surface);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:30px;
+    box-shadow:0 20px 60px rgba(0,0,0,.6);
+  }
+  .checkout-card .eyebrow{margin-bottom:4px;}
+  .checkout-card h3{font-family:var(--font-display); font-size:28px; letter-spacing:.6px; margin-bottom:20px;}
+  .field{margin-bottom:16px;}
+  .field label{
+    display:block; font-size:12px; font-weight:700;
+    text-transform:uppercase; letter-spacing:.5px;
+    color:var(--text-muted); margin-bottom:6px;
+  }
+  .field input, .field textarea{
+    width:100%; background:var(--bg-surface-2);
+    border:1px solid var(--line); border-radius:8px;
+    padding:12px 14px; color:var(--text-primary);
+    font-family:var(--font-body); font-size:14px;
+  }
+  .field input:focus, .field textarea:focus{border-color:var(--neon-cyan);}
+  .field textarea{resize:vertical; min-height:70px;}
+  .field-error{
+    display:block; min-height:14px; margin-top:6px;
+    color:var(--neon-pink); font-size:12px;
+  }
+  .field input.invalid, .field textarea.invalid{border-color:var(--neon-pink);}
+  .order-summary{
+    background:var(--bg-surface-2);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:14px 16px;
+    margin-bottom:20px;
+    font-family:var(--font-mono);
+    font-size:12.5px;
+  }
+  .order-summary-row{display:flex; justify-content:space-between; padding:4px 0; color:var(--text-muted);}
+  .order-summary-row.total{color:var(--text-primary); font-weight:700; border-top:1px dashed var(--line); margin-top:6px; padding-top:10px; font-size:14px;}
+  .close-x{position:absolute; top:22px; right:22px;}
+
+  /* step indicator */
+  .checkout-steps{
+    display:flex; align-items:center; gap:10px;
+    margin-bottom:24px; padding-right:30px;
+    font-family:var(--font-mono); font-size:11px;
+    text-transform:uppercase; letter-spacing:.5px;
+    color:var(--text-dim);
+  }
+  .checkout-steps .step{white-space:nowrap; transition:color .2s;}
+  .checkout-steps .step.active{color:var(--neon-cyan);}
+  .checkout-steps .step.done{color:var(--neon-pink);}
+  .step-divider{flex:1; height:1px; background:var(--line);}
+
+  .checkout-step{display:block;}
+  .checkout-step.hide{display:none;}
+  .checkout-actions{display:flex; gap:12px; margin-top:4px;}
+  .checkout-actions .btn{flex:1; justify-content:center;}
+
+  /* payment method picker */
+  .payment-options{margin-bottom:6px;}
+  .payment-option{
+    display:flex; align-items:center; gap:14px;
+    padding:14px 16px; margin-bottom:10px;
+    border:1px solid var(--line); border-radius:10px;
+    background:var(--bg-surface-2);
+    transition:border-color .2s, background .2s, box-shadow .2s;
+  }
+  .payment-option:hover{border-color:var(--neon-cyan);}
+  .payment-option.selected{
+    border-color:var(--neon-pink);
+    background:rgba(255,46,154,.1);
+    box-shadow:0 0 14px rgba(255,46,154,.25);
+  }
+  .payment-option .card-icon{width:38px; height:38px; flex-shrink:0; color:var(--neon-cyan);}
+  .payment-radio{
+    width:18px; height:18px; border-radius:50%;
+    border:2px solid var(--line); flex-shrink:0;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .payment-option.selected .payment-radio{border-color:var(--neon-pink);}
+  .payment-option.selected .payment-radio::after{
+    content:""; width:8px; height:8px; border-radius:50%; background:var(--neon-pink);
+  }
+  .payment-option-info{flex:1;}
+  .payment-option-info b{display:block; font-size:14.5px;}
+  .payment-option-info span{font-size:12px; color:var(--text-muted);}
+
+  .success-view{text-align:center;}
+  .success-icon{
+    width:60px; height:60px; margin:0 auto 18px;
+    border-radius:50%;
+    background:rgba(33,243,255,.12);
+    border:1px solid var(--neon-cyan);
+    display:flex; align-items:center; justify-content:center;
+    color:var(--neon-cyan);
+  }
+  .order-code{
+    font-family:var(--font-mono); font-size:22px; font-weight:700;
+    color:var(--neon-amber);
+    background:var(--bg-surface-2);
+    border:1px dashed var(--line);
+    border-radius:8px;
+    padding:12px; margin:16px 0;
+    letter-spacing:2px;
+  }
+  .success-view p{color:var(--text-muted); font-size:13.5px; margin-bottom:6px;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+
+  @media (max-width:860px){
+    .nav-links{display:none;}
+    .perks .wrap{grid-template-columns:1fr; padding:22px 24px;}
+    .filter-bar{top:0;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="#home" class="logo">NEON<span>DISTRICT</span></a>
+    <nav class="nav-links">
+      <a href="#home">Beranda</a>
+      <a href="#katalog">Katalog</a>
+      <a href="#footer-discord">Discord</a>
+    </nav>
+    <div class="header-actions">
+      <button class="cart-btn" id="cartOpenBtn" aria-label="Buka keranjang">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="9" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/>
+          <path d="M2.5 3h2l2.6 12.4a2 2 0 0 0 2 1.6h8.4a2 2 0 0 0 2-1.5L21.5 8H6"/>
+        </svg>
+        <span class="cart-badge" id="cartBadge">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="grid-floor" aria-hidden="true"></div>
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="wrap hero-inner">
+      <div class="terminal-line" id="terminalLine">&gt;&gt; mengakses NEON DISTRICT marketplace...</div>
+      <h1>Upgrade<br>Hidup <span class="accent">RP</span>-mu</h1>
+      <p>Vehicle pack, MLO, fashion, sampai crate — semua item dibuat sendiri, khusus buat kebutuhan ingame FiveM roleplay kamu.</p>
+      <div class="hero-ctas">
+        <a href="#katalog" class="btn btn-primary">Jelajahi Katalog</a>
+        <a href="#footer-discord" class="btn btn-outline">Gabung Discord</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="perks">
+    <div class="wrap">
+      <div class="perk">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.6 6.6L21 10l-5 4.4L17.5 21 12 17.3 6.5 21 8 14.4 3 10l6.4-1.4z"/></svg>
+        <div><b>100% Karya Sendiri</b>Semua item didesain & dibuat sendiri, bukan asal comot.</div>
+      </div>
+      <div class="perk">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7z"/></svg>
+        <div><b>Proses Cepat</b>Item langsung dikirim setelah pesanan dikonfirmasi.</div>
+      </div>
+      <div class="perk">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <div><b>Support Discord</b>Tim siap bantu lewat server Discord komunitas.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="catalog wrap" id="katalog">
+    <div class="section-head">
+      <div class="eyebrow">// Katalog Produk</div>
+      <h2>Semua yang RP-mu Butuhkan</h2>
+    </div>
+
+    <div class="filter-bar" id="filterBar">
+      <button class="pill active" data-filter="all">Semua</button>
+      <button class="pill" data-filter="vehicle">Kendaraan</button>
+      <button class="pill" data-filter="mlo">MLO & Interior</button>
+      <button class="pill" data-filter="fashion">Fashion</button>
+      <button class="pill" data-filter="membership">Membership</button>
+      <button class="pill" data-filter="coin">Coin</button>
+      <button class="pill" data-filter="crate">Crate</button>
+    </div>
+
+    <div class="product-grid" id="productGrid"></div>
+  </section>
+</main>
+
+<footer id="footer-discord">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#home" class="logo">NEON<span>DISTRICT</span></a>
+        <p>Marketplace item custom buatan sendiri untuk server FiveM roleplay. Semua transaksi diproses manual lewat Discord.</p>
+      </div>
+      <!-- GANTI: link Discord / Instagram / Tebex kamu di bawah ini -->
+      <div class="socials">
+        <a href="#" aria-label="Discord">DC</a>
+        <a href="#" aria-label="Instagram">IG</a>
+        <a href="#" aria-label="Tebex">TB</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Neon District. Semua produk hasil karya sendiri.</span>
+      <span>Dibuat untuk komunitas FiveM Roleplay</span>
+    </div>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+
+<aside class="cart-drawer" id="cartDrawer" aria-label="Keranjang belanja">
+  <div class="drawer-head">
+    <h3>Keranjang</h3>
+    <button class="icon-btn" id="cartCloseBtn" aria-label="Tutup keranjang">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div class="cart-list" id="cartList"></div>
+  <div class="drawer-foot">
+    <div class="subtotal-row">
+      <span class="label">Subtotal</span>
+      <span class="value" id="cartSubtotal">Rp0</span>
+    </div>
+    <button class="btn btn-primary full-btn" id="checkoutOpenBtn">Lanjut ke Checkout</button>
+  </div>
+</aside>
+
+<div class="checkout-modal" id="checkoutModal">
+  <div class="checkout-card">
+    <button class="icon-btn close-x" id="checkoutCloseBtn" aria-label="Tutup checkout">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+
+    <div class="checkout-steps">
+      <span class="step" data-step="1">1. Data</span>
+      <span class="step-divider"></span>
+      <span class="step" data-step="2">2. Pembayaran</span>
+      <span class="step-divider"></span>
+      <span class="step" data-step="3">3. Selesai</span>
+    </div>
+
+    <!-- STEP 1: data pembeli -->
+    <div class="checkout-step" id="stepData">
+      <div class="eyebrow">// Data Pemesanan</div>
+      <h3>Checkout</h3>
+      <div class="order-summary" id="orderSummary"></div>
+      <div class="field">
+        <label for="fName">Nama / IC Karakter</label>
+        <input type="text" id="fName">
+        <span class="field-error" id="fNameError"></span>
+      </div>
+      <div class="field">
+        <label for="fDiscord">Discord / Steam ID</label>
+        <input type="text" id="fDiscord">
+        <span class="field-error" id="fDiscordError"></span>
+      </div>
+      <div class="field">
+        <label for="fServer">Nama Server FiveM (opsional)</label>
+        <input type="text" id="fServer">
+      </div>
+      <div class="field">
+        <label for="fNote">Catatan (opsional)</label>
+        <textarea id="fNote" placeholder="Contoh: warna livery, request tambahan, dll."></textarea>
+      </div>
+      <button type="button" class="btn btn-primary full-btn" id="toPaymentBtn">Lanjut ke Pembayaran</button>
+    </div>
+
+    <!-- STEP 2: pilih metode pembayaran -->
+    <div class="checkout-step hide" id="stepPayment">
+      <div class="eyebrow">// Metode Pembayaran</div>
+      <h3>Mau Bayar Pakai Apa?</h3>
+      <div class="payment-options" id="paymentOptions"></div>
+      <span class="field-error" id="paymentError"></span>
+      <div class="checkout-actions">
+        <button type="button" class="btn btn-outline" id="backToDataBtn">Kembali</button>
+        <button type="button" class="btn btn-primary" id="confirmOrderBtn">Konfirmasi Pesanan</button>
+      </div>
+    </div>
+
+    <!-- STEP 3: selesai -->
+    <div class="checkout-step hide success-view" id="successView">
+      <div class="success-icon">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+      </div>
+      <h3>Pesanan Dibuat!</h3>
+      <p>Metode pembayaran: <b id="paymentMethodLabel" style="color:var(--text-primary);"></b></p>
+      <div class="order-code" id="orderCode">ND-000000</div>
+      <p id="paymentInstruction"></p>
+      <!-- GANTI: arahkan ke link Discord/Tebex kamu -->
+      <a href="#" class="btn btn-outline full-btn" style="margin:16px 0 10px;">Chat via Discord</a>
+      <button type="button" class="btn btn-primary full-btn" id="closeSuccessBtn">Selesai</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const ICONS = {
+    vehicle: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l1.5-4.5A2 2 0 0 1 6.4 7h11.2a2 2 0 0 1 1.9 1.5L21 13"/><path d="M3 13h18v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H6v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4z"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg>',
+    mlo: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 4l8 7.5"/><path d="M6 10v9a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-9"/><path d="M10 20v-5h4v5"/></svg>',
+    fashion: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4 4 7l2 3 2-1.3V20h8V8.7L18 10l2-3-4-3-2 2h-4L8 4z"/></svg>',
+    membership: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l4 3 5-6 5 6 4-3-2 10H5L3 8z"/><path d="M5 21h14"/></svg>',
+    coin: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="7" rx="7" ry="3"/><path d="M5 7v10c0 1.66 3.13 3 7 3s7-1.34 7-3V7"/><path d="M5 12c0 1.66 3.13 3 7 3s7-1.34 7-3"/></svg>',
+    crate: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-4 9 4-9 4-9-4z"/><path d="M3 8v9l9 4 9-4V8"/><path d="M12 12v9"/></svg>'
+  };
+  const CATEGORY_LABEL = {
+    vehicle:'Vehicle Pack', mlo:'MLO & Interior', fashion:'Fashion',
+    membership:'Membership', coin:'Coin Ingame', crate:'Crate Gacha'
+  };
+  const RARITY_LABEL = { common:'Common', rare:'Rare', epic:'Epic', legendary:'Legendary' };
+
+  // GANTI: sesuaikan produk, harga, dan deskripsi dengan hasil karyamu sendiri
+  const PRODUCTS = [
+    {id:'veh-01', name:'Supra Mk5', category:'vehicle', rarity:'rare', price:85000, desc:'Livery custom & handling tuned buat drift build.'},
+    {id:'veh-02', name:'Blackout Lowrider', category:'vehicle', rarity:'epic', price:120000, desc:'Sistem hidrolik + cat custom candy paint.'},
+    {id:'veh-03', name:'Vortex Hypercar', category:'vehicle', rarity:'legendary', price:175000, desc:'Model eksklusif dengan neon underglow full RGB.'},
+    {id:'mlo-01', name:'Neon Noodle Bar MLO', category:'mlo', rarity:'common', price:60000, desc:'Interior warung pinggir jalan, siap jadi hangout spot.'},
+    {id:'mlo-02', name:'Underground Garage MLO', category:'mlo', rarity:'rare', price:95000, desc:'Bengkel bawah tanah lengkap lift mobil & lounge.'},
+    {id:'mlo-03', name:'Rooftop Penthouse MLO', category:'mlo', rarity:'epic', price:150000, desc:'Penthouse mewah dengan city view & kolam mini.'},
+    {id:'fsh-01', name:'Street Runner Bundle', category:'fashion', rarity:'common', price:35000, desc:'Outfit kasual harian buat karakter jalanan.'},
+    {id:'fsh-02', name:'Neon Mask Collection', category:'fashion', rarity:'rare', price:45000, desc:'Kumpulan masker glow buat karakter malam.'},
+    {id:'fsh-03', name:'Chrome Chain Set', category:'fashion', rarity:'epic', price:55000, desc:'Aksesoris kalung chrome, detail high-poly.'},
+    {id:'mem-01', name:'VIP Membership 30 Hari', category:'membership', rarity:'rare', price:50000, desc:'Akses fitur eksklusif server selama 30 hari.'},
+    {id:'mem-02', name:'VIP Membership Lifetime', category:'membership', rarity:'legendary', price:250000, desc:'Akses VIP selamanya + prioritas event server.'},
+    {id:'coin-01', name:'1.000 District Coin', category:'coin', rarity:'common', price:20000, desc:'Top-up mata uang ingame buat transaksi cepat.'},
+    {id:'coin-02', name:'5.000 District Coin', category:'coin', rarity:'rare', price:90000, desc:'Paket hemat buat belanja ingame lebih banyak.'},
+    {id:'coin-03', name:'15.000 District Coin', category:'coin', rarity:'epic', price:240000, desc:'Paket besar buat grinding ekonomi karaktermu.'},
+    {id:'crt-01', name:'Street Crate', category:'crate', rarity:'common', price:25000, desc:'Crate berisi item random tier standar.'},
+    {id:'crt-02', name:'Neon Crate', category:'crate', rarity:'rare', price:55000, desc:'Peluang lebih tinggi dapat item langka.'},
+    {id:'crt-03', name:'Legendary Vault Crate', category:'crate', rarity:'legendary', price:130000, desc:'Crate premium, dijamin minimal 1 item epic ke atas.'}
+  ];
+
+  let cart = {}; // { productId: qty }
+
+  function formatRupiah(n){ return 'Rp' + n.toLocaleString('id-ID'); }
+  function findProduct(id){ return PRODUCTS.find(p => p.id === id); }
+
+  function cardHTML(p){
+    return `
+      <article class="card rarity-${p.rarity}">
+        <div class="card-top">
+          <div class="card-icon" style="color:var(--rarity-${p.rarity})">${ICONS[p.category]}</div>
+          <span class="rarity-tag rarity-${p.rarity}">${RARITY_LABEL[p.rarity]}</span>
+        </div>
+        <div class="card-cat">${CATEGORY_LABEL[p.category]}</div>
+        <h3>${p.name}</h3>
+        <p>${p.desc}</p>
+        <div class="card-foot">
+          <span class="price">${formatRupiah(p.price)}</span>
+          <button class="add-btn" data-add="${p.id}">+ Keranjang</button>
+        </div>
+      </article>`;
+  }
+
+  function renderProducts(filter){
+    const grid = document.getElementById('productGrid');
+    const list = filter === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.category === filter);
+    grid.innerHTML = list.map(cardHTML).join('');
+    grid.querySelectorAll('[data-add]').forEach(btn=>{
+      btn.addEventListener('click', () => addToCart(btn.dataset.add));
+    });
+  }
+
+  function cartCount(){
+    return Object.values(cart).reduce((a,b) => a+b, 0);
+  }
+  function cartTotal(){
+    return Object.entries(cart).reduce((sum,[id,qty]) => sum + findProduct(id).price*qty, 0);
+  }
+
+  function addToCart(id){
+    cart[id] = (cart[id]||0) + 1;
+    renderCart();
+    bumpBadge();
+  }
+  function updateQty(id, delta){
+    cart[id] = (cart[id]||0) + delta;
+    if(cart[id] <= 0) delete cart[id];
+    renderCart();
+  }
+  function removeItem(id){
+    delete cart[id];
+    renderCart();
+  }
+
+  function bumpBadge(){
+    const badge = document.getElementById('cartBadge');
+    badge.classList.add('bump');
+    setTimeout(()=>badge.classList.remove('bump'), 250);
+  }
+
+  function cartItemHTML(id, qty){
+    const p = findProduct(id);
+    return `
+      <div class="cart-item">
+        <div class="card-icon" style="color:var(--rarity-${p.rarity})">${ICONS[p.category]}</div>
+        <div class="cart-item-info">
+          <h4>${p.name}</h4>
+          <span class="price">${formatRupiah(p.price)}</span>
+          <div class="qty-row">
+            <button class="qty-btn" data-dec="${id}">−</button>
+            <span class="qty-val">${qty}</span>
+            <button class="qty-btn" data-inc="${id}">+</button>
+            <a class="remove-link" data-remove="${id}">Hapus</a>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  function renderCart(){
+    const listEl = document.getElementById('cartList');
+    const ids = Object.keys(cart);
+    if(ids.length === 0){
+      listEl.innerHTML = `<div class="cart-empty">Keranjang kamu masih kosong.<br>Yuk mulai belanja item RP kamu!</div>`;
+    } else {
+      listEl.innerHTML = ids.map(id => cartItemHTML(id, cart[id])).join('');
+      listEl.querySelectorAll('[data-inc]').forEach(b=>b.addEventListener('click', ()=>updateQty(b.dataset.inc, 1)));
+      listEl.querySelectorAll('[data-dec]').forEach(b=>b.addEventListener('click', ()=>updateQty(b.dataset.dec, -1)));
+      listEl.querySelectorAll('[data-remove]').forEach(b=>b.addEventListener('click', ()=>removeItem(b.dataset.remove)));
+    }
+    document.getElementById('cartBadge').textContent = cartCount();
+    document.getElementById('cartSubtotal').textContent = formatRupiah(cartTotal());
+    document.getElementById('checkoutOpenBtn').disabled = ids.length === 0;
+  }
+
+  // ---- drawer / overlay ----
+  const drawer = document.getElementById('cartDrawer');
+  const overlay = document.getElementById('overlay');
+  const checkoutModal = document.getElementById('checkoutModal');
+
+  function openCart(){ drawer.classList.add('open'); overlay.classList.add('show'); }
+  function closeCart(){ drawer.classList.remove('open'); overlay.classList.remove('show'); }
+
+  document.getElementById('cartOpenBtn').addEventListener('click', openCart);
+  document.getElementById('cartCloseBtn').addEventListener('click', closeCart);
+  overlay.addEventListener('click', () => { closeCart(); closeCheckout(); });
+
+  // ---- checkout: metode pembayaran ----
+  const PAYMENT_METHODS = [
+    {id:'transfer', label:'Transfer Bank', desc:'BCA, Mandiri, BRI — manual',
+      instruction:'Transfer sesuai total ke rekening yang akan diinfokan admin, lalu kirim bukti transfer + kode pesanan ini ke Discord.'},
+    {id:'ewallet', label:'E-Wallet', desc:'DANA, OVO, GoPay',
+      instruction:'Kirim pembayaran ke e-wallet admin yang akan diinfokan, lalu kirim bukti + kode pesanan ini ke Discord.'},
+    {id:'qris', label:'QRIS', desc:'Scan, bayar dari e-wallet apa pun',
+      instruction:'Scan kode QRIS yang akan dikirim admin, lalu kirim bukti + kode pesanan ini ke Discord.'},
+    {id:'discord', label:'Konfirmasi Manual', desc:'Chat langsung ke admin',
+      instruction:'Kirim kode pesanan ini ke Discord, admin akan bantu proses pembayaran & pengiriman item secara manual.'}
+  ];
+  const PAY_ICONS = {
+    transfer:'<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 4l9 6"/><path d="M5 10v9M10 10v9M14 10v9M19 10v9"/><path d="M3 19h18"/></svg>',
+    ewallet:'<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h13a1 1 0 0 1 1 1v3"/><path d="M3 7v10a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-4"/><path d="M16 13h3a1 1 0 0 0 1-1v-1a1 1 0 0 0-1-1h-3a1.5 1.5 0 0 0 0 3z"/></svg>',
+    qris:'<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM19 14h2M14 19h2M19 19h2"/></svg>',
+    discord:'<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>'
+  };
+  let selectedPayment = null;
+
+  function renderPaymentOptions(){
+    const wrap = document.getElementById('paymentOptions');
+    wrap.innerHTML = PAYMENT_METHODS.map(m => `
+      <div class="payment-option ${selectedPayment===m.id ? 'selected':''}" data-pay="${m.id}" role="radio" aria-checked="${selectedPayment===m.id}" tabindex="0">
+        <span class="payment-radio"></span>
+        <span class="card-icon">${PAY_ICONS[m.id]}</span>
+        <span class="payment-option-info"><b>${m.label}</b><span>${m.desc}</span></span>
+      </div>`).join('');
+    wrap.querySelectorAll('[data-pay]').forEach(el=>{
+      const select = () => {
+        selectedPayment = el.dataset.pay;
+        document.getElementById('paymentError').textContent = '';
+        renderPaymentOptions();
+      };
+      el.addEventListener('click', select);
+      el.addEventListener('keydown', (e)=>{ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); select(); } });
+    });
+  }
+
+  // ---- checkout: step control ----
+  function showStep(step){
+    document.getElementById('stepData').classList.toggle('hide', step !== 1);
+    document.getElementById('stepPayment').classList.toggle('hide', step !== 2);
+    document.getElementById('successView').classList.toggle('hide', step !== 3);
+    document.querySelectorAll('.checkout-steps .step').forEach(el=>{
+      const n = Number(el.dataset.step);
+      el.classList.toggle('active', n === step);
+      el.classList.toggle('done', n < step);
+    });
+  }
+
+  function buildOrderSummary(){
+    const summary = document.getElementById('orderSummary');
+    summary.innerHTML = Object.entries(cart).map(([id,qty])=>{
+      const p = findProduct(id);
+      return `<div class="order-summary-row"><span>${p.name} ×${qty}</span><span>${formatRupiah(p.price*qty)}</span></div>`;
+    }).join('') + `<div class="order-summary-row total"><span>Total</span><span>${formatRupiah(cartTotal())}</span></div>`;
+  }
+
+  function openCheckout(){
+    if(cartCount() === 0) return;
+    closeCart();
+    selectedPayment = null;
+    document.getElementById('fName').value = '';
+    document.getElementById('fDiscord').value = '';
+    document.getElementById('fServer').value = '';
+    document.getElementById('fNote').value = '';
+    document.getElementById('fNameError').textContent = '';
+    document.getElementById('fDiscordError').textContent = '';
+    document.getElementById('fName').classList.remove('invalid');
+    document.getElementById('fDiscord').classList.remove('invalid');
+    document.getElementById('paymentError').textContent = '';
+    buildOrderSummary();
+    renderPaymentOptions();
+    showStep(1);
+    checkoutModal.classList.add('open');
+    overlay.classList.add('show');
+  }
+  function closeCheckout(){
+    checkoutModal.classList.remove('open');
+    overlay.classList.remove('show');
+  }
+
+  document.getElementById('checkoutOpenBtn').addEventListener('click', openCheckout);
+  document.getElementById('checkoutCloseBtn').addEventListener('click', closeCheckout);
+
+  // step 1 -> step 2 (validasi manual, bukan required browser, biar pasti jalan)
+  document.getElementById('toPaymentBtn').addEventListener('click', ()=>{
+    const nameEl = document.getElementById('fName');
+    const discordEl = document.getElementById('fDiscord');
+    const name = nameEl.value.trim();
+    const discord = discordEl.value.trim();
+    let valid = true;
+
+    if(!name){
+      document.getElementById('fNameError').textContent = 'Nama wajib diisi.';
+      nameEl.classList.add('invalid');
+      valid = false;
+    } else {
+      document.getElementById('fNameError').textContent = '';
+      nameEl.classList.remove('invalid');
+    }
+    if(!discord){
+      document.getElementById('fDiscordError').textContent = 'Discord/Steam ID wajib diisi.';
+      discordEl.classList.add('invalid');
+      valid = false;
+    } else {
+      document.getElementById('fDiscordError').textContent = '';
+      discordEl.classList.remove('invalid');
+    }
+    if(!valid) return;
+    showStep(2);
+  });
+
+  document.getElementById('backToDataBtn').addEventListener('click', ()=> showStep(1));
+
+  // step 2 -> step 3 (wajib pilih metode pembayaran)
+  document.getElementById('confirmOrderBtn').addEventListener('click', ()=>{
+    if(!selectedPayment){
+      document.getElementById('paymentError').textContent = 'Pilih salah satu metode pembayaran dulu ya.';
+      return;
+    }
+    const method = PAYMENT_METHODS.find(m => m.id === selectedPayment);
+    const code = 'ND-' + Math.random().toString(36).slice(2,8).toUpperCase();
+    document.getElementById('orderCode').textContent = code;
+    document.getElementById('paymentMethodLabel').textContent = method.label;
+    document.getElementById('paymentInstruction').textContent = method.instruction;
+    cart = {};
+    renderCart();
+    showStep(3);
+  });
+
+  document.getElementById('closeSuccessBtn').addEventListener('click', closeCheckout);
+
+  // ---- filter pills ----
+  document.getElementById('filterBar').addEventListener('click', (e)=>{
+    const btn = e.target.closest('.pill');
+    if(!btn) return;
+    document.querySelectorAll('.pill').forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    renderProducts(btn.dataset.filter);
+  });
+
+  // ---- hero terminal typewriter ----
+  (function typewriter(){
+    const el = document.getElementById('terminalLine');
+    const full = '>> mengakses NEON DISTRICT marketplace...';
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduced){ el.textContent = full; return; }
+    el.textContent = '';
+    let i = 0;
+    const iv = setInterval(()=>{
+      el.textContent = full.slice(0, i+1);
+      i++;
+      if(i >= full.length) clearInterval(iv);
+    }, 28);
+  })();
+
+  // ---- init ----
+  renderProducts('all');
+  renderCart();
+</script>
+
+</body>
+</html>
